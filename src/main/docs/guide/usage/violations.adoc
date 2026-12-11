@@ -1,0 +1,29 @@
+A `ConstraintViolationException`, thrown when an argument fails its validation constraints, is rendered as a problem that lists each violation:
+
+[source,json]
+----
+{
+  "type": "https://zalando.github.io/problem/constraint-violation",
+  "title": "Constraint Violation",
+  "status": 400,
+  "violations": [{"field": "save.contact.name", "message": "must not be blank"}]
+}
+----
+
+Three settings adapt these responses for API clients, which often expect `422 Unprocessable Entity` for invalid input:
+
+[configuration]
+----
+problem:
+  violation-status: UNPROCESSABLE_ENTITY
+  violation-field-includes-method: false
+  conversion-errors-as-violations: true
+----
+
+- `violation-status` sets the status of a response that reports violations. It defaults to `BAD_REQUEST` (400).
+- `violation-field-includes-method: false` leaves the name of the method out of the field, which becomes `contact.name`. A client cannot act on the method name.
+- `conversion-errors-as-violations: true` reports an argument that cannot be converted from the request, such as a query value that is not a number or a body field of the wrong type, as a violation of that argument, with a message that names the argument. The message of the conversion error is left out, because it carries the message of the exception that caused it, which may describe the application's internals; override `ProblemConversionErrorExceptionHandler.createViolation` to report more. The setting is read from the `ProblemConfiguration` bean, so it also applies when the application supplies its own. Without it, such a response is a problem without detail. A body that is not valid JSON is still answered as `Invalid JSON`.
+
+== Missing resources
+
+A route that matches the request but returns no body answers `404 Not Found`, as a request that no route matches does. To tell the two apart, the problem of the first has the detail `The requested resource does not exist`.
