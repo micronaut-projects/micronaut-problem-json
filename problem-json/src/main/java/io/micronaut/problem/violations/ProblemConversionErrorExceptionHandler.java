@@ -15,8 +15,8 @@
  */
 package io.micronaut.problem.violations;
 
-import io.micronaut.context.BeanContext;
 import io.micronaut.context.annotation.Primary;
+import io.micronaut.context.annotation.Requires;
 import io.micronaut.core.convert.exceptions.ConversionErrorException;
 import io.micronaut.http.HttpRequest;
 import io.micronaut.http.HttpResponse;
@@ -27,57 +27,45 @@ import io.micronaut.http.server.exceptions.ExceptionHandler;
 import io.micronaut.http.server.exceptions.response.ErrorContext;
 import io.micronaut.http.server.exceptions.response.ErrorResponseProcessor;
 import io.micronaut.problem.HttpStatusType;
-import io.micronaut.inject.qualifiers.Qualifiers;
 import io.micronaut.problem.conf.ProblemConfiguration;
 import jakarta.inject.Singleton;
 import org.jspecify.annotations.NonNull;
 
-import java.util.Collection;
 import java.util.List;
 
 /**
- * Reports an argument that cannot be converted from the request as a violation of that argument when
- * {@link ProblemConfiguration#isConversionErrorsAsViolations()} is enabled. The setting is read from the
+ * Reports an argument that cannot be converted from the request as a violation of that argument. It is a handler
+ * only while {@link ProblemConfiguration#isConversionErrorsAsViolations()} is enabled. The setting is read from the
  * {@link ProblemConfiguration} bean, so an application that supplies its own configuration bean enables it too.
  *
- * <p>It is the primary handler of conversion errors rather than a replacement of {@link ConversionErrorHandler}, so
- * that bean stays in the context for an application that injects it. With the setting off it hands the error to the
- * other handler of conversion errors in the context: Micronaut's {@link ConversionErrorHandler} or the handler an
- * application replaces it with, so an application keeps its responses. The result is therefore whatever that handler
- * returns, as the result type of this handler says.</p>
+ * <p>With the setting off the bean is not a candidate, so Micronaut dispatches conversion errors as it does without
+ * Problem JSON: to its {@link ConversionErrorHandler}, or to the handler an application replaces it with, on that
+ * handler's executor and in its scope. With the setting on, this is the primary handler of conversion errors, and
+ * Micronaut's handler stays in the context for an application that injects it.</p>
  *
  * @since 5.2.0
  */
 @Produces
 @Singleton
 @Primary
-public class ProblemConversionErrorExceptionHandler implements ExceptionHandler<ConversionErrorException, Object> {
+@Requires(condition = ConversionErrorsAsViolationsCondition.class)
+public class ProblemConversionErrorExceptionHandler implements ExceptionHandler<ConversionErrorException, HttpResponse<?>> {
     private final ErrorResponseProcessor<?> responseProcessor;
     private final HttpStatus violationStatus;
-    private final boolean conversionErrorsAsViolations;
-    private final BeanContext beanContext;
-    private volatile ExceptionHandler<ConversionErrorException, ?> otherHandler;
 
     /**
      * Constructor.
      * @param responseProcessor Error Response Processor
      * @param configuration Problem configuration
-     * @param beanContext The bean context, where the other handler of conversion errors is found
      */
     public ProblemConversionErrorExceptionHandler(ErrorResponseProcessor<?> responseProcessor,
-                                                  ProblemConfiguration configuration,
-                                                  BeanContext beanContext) {
+                                                  ProblemConfiguration configuration) {
         this.responseProcessor = responseProcessor;
         this.violationStatus = configuration.getViolationStatus();
-        this.conversionErrorsAsViolations = configuration.isConversionErrorsAsViolations();
-        this.beanContext = beanContext;
     }
 
     @Override
-    public Object handle(HttpRequest request, ConversionErrorException exception) {
-        if (!conversionErrorsAsViolations) {
-            return otherHandler().handle(request, exception);
-        }
+    public HttpResponse<?> handle(HttpRequest request, ConversionErrorException exception) {
         Violation violation = createViolation(exception);
         return responseProcessor.processResponse(
             ErrorContext.builder(request)
@@ -100,30 +88,5 @@ public class ProblemConversionErrorExceptionHandler implements ExceptionHandler<
     protected Violation createViolation(@NonNull ConversionErrorException exception) {
         String argument = exception.getArgument().getName();
         return new Violation(argument, "Failed to convert argument [" + argument + "]");
-    }
-
-    /**
-     * The handler of conversion errors that would answer without this one: the application's replacement of
-     * {@link ConversionErrorHandler}, or that handler itself. It is looked up on first use, once the context holds
-     * every handler.
-     */
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private ExceptionHandler<ConversionErrorException, ?> otherHandler() {
-        ExceptionHandler<ConversionErrorException, ?> handler = otherHandler;
-        if (handler == null) {
-            Collection<ExceptionHandler> candidates = beanContext.getBeansOfType(
-                ExceptionHandler.class, Qualifiers.byTypeArgumentsClosest(ConversionErrorException.class, Object.class)
-            );
-            ExceptionHandler found = new ConversionErrorHandler(responseProcessor);
-            for (ExceptionHandler candidate : candidates) {
-                if (!(candidate instanceof ProblemConversionErrorExceptionHandler)) {
-                    found = candidate;
-                    break;
-                }
-            }
-            handler = (ExceptionHandler<ConversionErrorException, ?>) found;
-            otherHandler = handler;
-        }
-        return handler;
     }
 }

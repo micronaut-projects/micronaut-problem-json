@@ -14,6 +14,8 @@ import io.micronaut.http.annotation.Produces
 import io.micronaut.http.client.exceptions.HttpClientResponseException
 import io.micronaut.http.server.exceptions.ConversionErrorHandler
 import io.micronaut.http.server.exceptions.ExceptionHandler
+import io.micronaut.scheduling.TaskExecutors
+import io.micronaut.scheduling.annotation.ExecuteOn
 import jakarta.inject.Singleton
 
 /**
@@ -34,7 +36,10 @@ class ApplicationConversionErrorHandlerSpec extends EmbeddedServerSpecification 
         then:
         HttpClientResponseException e = thrown()
         e.status == HttpStatus.I_AM_A_TEAPOT
-        e.response.getBody(String).get() == 'application conversion error'
+        // dispatched as usual: on the executor the application's handler names, not the request's event loop
+        String body = e.response.getBody(String).get()
+        body.startsWith('application conversion error on ')
+        !body.substring('application conversion error on '.length()).toLowerCase().contains('eventloop')
     }
 
     @Requires(property = 'spec.name', value = 'ApplicationConversionErrorHandlerSpec')
@@ -43,8 +48,9 @@ class ApplicationConversionErrorHandlerSpec extends EmbeddedServerSpecification 
     @Singleton
     static class ApplicationConversionErrorHandler implements ExceptionHandler<ConversionErrorException, HttpResponse<?>> {
         @Override
+        @ExecuteOn(TaskExecutors.BLOCKING)
         HttpResponse<?> handle(HttpRequest request, ConversionErrorException exception) {
-            HttpResponse.status(HttpStatus.I_AM_A_TEAPOT).body('application conversion error')
+            HttpResponse.status(HttpStatus.I_AM_A_TEAPOT).body('application conversion error on ' + Thread.currentThread().name)
         }
     }
 
