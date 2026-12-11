@@ -26,6 +26,7 @@ import io.micronaut.http.server.exceptions.response.JsonErrorResponseBodyProvide
 import io.micronaut.problem.conf.ProblemConfiguration;
 import io.micronaut.problem.violations.ConstraintViolationThrowableProblem;
 import io.micronaut.serde.annotation.Serdeable;
+import io.micronaut.web.router.RouteAttributes;
 import io.micronaut.web.router.exceptions.UnsatisfiedRouteException;
 import jakarta.inject.Singleton;
 import org.zalando.problem.Problem;
@@ -49,6 +50,13 @@ import java.util.Map;
 public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBodyProvider<Problem> {
 
     public static final String APPLICATION_PROBLEM_JSON = "application/problem+json";
+
+    /**
+     * The detail of a {@code 404} answered by a route that matched the request but returned no body, which
+     * tells it apart from a request no route matches.
+     * @since 5.2.0
+     */
+    public static final String MISSING_RESOURCE_DETAIL = "The requested resource does not exist";
 
     private final boolean stackTraceConfig;
 
@@ -91,6 +99,10 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
     protected ThrowableProblem defaultProblem(@NonNull ErrorContext errorContext,
                                               @NonNull HttpStatus httpStatus) {
         org.zalando.problem.ProblemBuilder problemBuilder = Problem.builder().withStatus(new HttpStatusType(httpStatus));
+        if (isMissingResource(errorContext, httpStatus)) {
+            // a route matched, so the URL is right; the resource it names does not exist
+            problemBuilder.withDetail(MISSING_RESOURCE_DETAIL);
+        }
         if (!errorContext.getErrors().isEmpty()) {
             Error error = errorContext.getErrors().get(0);
             error.getTitle().ifPresent(problemBuilder::withTitle);
@@ -121,6 +133,20 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
             }
         }
         return message;
+    }
+
+    /**
+     * Whether a {@code 404} without a cause was answered by a route that matched the request: one that
+     * returned no body, as for a record that does not exist.
+     *
+     * @param errorContext Error Context
+     * @param httpStatus HTTP Status
+     * @return Whether the problem is a missing resource rather than a missing route
+     */
+    private static boolean isMissingResource(ErrorContext errorContext, HttpStatus httpStatus) {
+        return httpStatus == HttpStatus.NOT_FOUND
+            && errorContext.getRootCause().isEmpty()
+            && RouteAttributes.getRouteMatch(errorContext.getRequest()).isPresent();
     }
 
     /**
