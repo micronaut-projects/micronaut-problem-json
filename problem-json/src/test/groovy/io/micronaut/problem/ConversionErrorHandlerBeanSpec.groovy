@@ -8,14 +8,10 @@ import io.micronaut.http.annotation.Controller
 import io.micronaut.http.annotation.Get
 import io.micronaut.http.client.exceptions.HttpClientResponseException
 import io.micronaut.http.server.exceptions.ConversionErrorHandler
-import io.micronaut.http.server.exceptions.ExceptionHandler
-import io.micronaut.inject.qualifiers.Qualifiers
-import io.micronaut.core.convert.exceptions.ConversionErrorException
-import io.micronaut.problem.violations.ProblemConversionErrorExceptionHandler
 
 /**
  * With the default configuration, Micronaut's {@link ConversionErrorHandler} stays a bean an application can inject,
- * while the Problem JSON handler is the one that answers conversion errors.
+ * and answers conversion errors as it does without Problem JSON.
  */
 class ConversionErrorHandlerBeanSpec extends EmbeddedServerSpecification {
 
@@ -30,19 +26,13 @@ class ConversionErrorHandlerBeanSpec extends EmbeddedServerSpecification {
         embeddedServer.applicationContext.getBean(ConversionErrorHandlerUser).handler != null
     }
 
-    void "the Problem JSON handler answers conversion errors"() {
-        expect:
-        embeddedServer.applicationContext.getBean(
-            ExceptionHandler, Qualifiers.byTypeArgumentsClosest(ConversionErrorException, Object)
-        ) instanceof ProblemConversionErrorExceptionHandler
-
+    void "the core handler answers conversion errors while the setting is off"() {
         when:
         client.exchange(HttpRequest.GET('/default-conversion?pages=abc'), Argument.of(String), Argument.of(Map))
 
         then:
         HttpClientResponseException e = thrown()
         e.status == HttpStatus.BAD_REQUEST
-        // with the setting off, the response is the one Micronaut's handler gives, not a violation
         !e.response.getBody(Argument.of(Map)).get().containsKey('violations')
     }
 
