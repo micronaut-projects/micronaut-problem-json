@@ -58,8 +58,10 @@ public interface ProblemConfiguration extends Toggleable {
     /**
      * Whether an argument that cannot be converted from the request (a query value that is not a number,
      * a body that does not match its type) is reported as a violation of the
-     * argument, with the conversion error as its message and {@link #getViolationStatus()} as the status,
-     * instead of a problem without detail.
+     * argument, with {@link #getViolationStatus()} as the status, instead of a problem without detail. The
+     * message of the violation names the argument only ({@code Failed to convert argument [pages]}): the
+     * conversion error is left out, because it carries the message of its cause, which may describe the
+     * application's internals.
      *
      * @return Whether conversion errors are reported as violations, false unless configured
      * @since 5.2.0

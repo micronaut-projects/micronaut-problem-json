@@ -15,7 +15,7 @@
  */
 package io.micronaut.problem.violations;
 
-import io.micronaut.context.annotation.Replaces;
+import io.micronaut.context.annotation.Primary;
 import io.micronaut.core.convert.exceptions.ConversionErrorException;
 import io.micronaut.http.HttpRequest;
 import io.micronaut.http.HttpResponse;
@@ -38,11 +38,14 @@ import java.util.List;
  * {@link ConversionErrorHandler} does otherwise. The setting is read from the {@link ProblemConfiguration} bean,
  * so an application that supplies its own configuration bean enables it too.
  *
+ * <p>It is the primary handler of conversion errors rather than a replacement of {@link ConversionErrorHandler}, so
+ * that bean stays in the context for an application that injects it, whatever the setting.</p>
+ *
  * @since 5.2.0
  */
 @Produces
 @Singleton
-@Replaces(ConversionErrorHandler.class)
+@Primary
 public class ProblemConversionErrorExceptionHandler implements ExceptionHandler<ConversionErrorException, HttpResponse<?>> {
     private final ErrorResponseProcessor<?> responseProcessor;
     private final HttpStatus violationStatus;

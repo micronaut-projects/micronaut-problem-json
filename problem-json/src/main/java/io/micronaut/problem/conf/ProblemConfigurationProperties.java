@@ -133,7 +133,8 @@ public class ProblemConfigurationProperties implements ProblemConfiguration {
 
     /**
      * Sets whether an argument that cannot be converted from the request is reported as a violation of the
-     * argument, with the conversion error as its message and the violation status. Default value
+     * argument, with the violation status and a message that names the argument only, not the conversion error.
+     * Default value
      * ({@value #DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS}).
      *
      * @param conversionErrorsAsViolations Whether conversion errors are reported as violations
