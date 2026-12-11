@@ -55,7 +55,9 @@ class ViolationConfigurationSpec extends EmbeddedServerSpecification {
         body['type'] == 'https://zalando.github.io/problem/constraint-violation'
         body['violations'].size() == 1
         body['violations'][0]['field'] == 'pages'
-        body['violations'][0]['message'].contains('abc')
+        // names the argument, without the value or the message of the conversion error's cause
+        body['violations'][0]['message'] == 'Failed to convert argument [pages]'
+        !body.toString().contains('For input string')
     }
 
     void "a constraint on a query value leaves out the method too"() {

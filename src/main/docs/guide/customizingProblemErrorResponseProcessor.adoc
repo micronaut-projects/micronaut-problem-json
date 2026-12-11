@@ -1,4 +1,4 @@
-The default Problem+JSON payload does not include the `detail` field to avoid accidental information disclosure if the exception root cause is not of type `UnsatisfiedRouteException` or `ThrowableProblem`.
+The default Problem+JSON payload does not include the `detail` field to avoid accidental information disclosure if the exception root cause is not of type `UnsatisfiedRouteException` or `ThrowableProblem`. One more case has a `detail`: a `404 Not Found` without a cause that a route matching the request answered, for example by returning no body, has the detail `The requested resource does not exist`, which tells it from a request that no route matches (see <<violations,Missing resources>>).
 
 You can extend api:problem.ProblemJsonErrorResponseBodyProvider[] to customize the behaviour:
 

@@ -27,6 +27,9 @@ import io.micronaut.problem.conf.ProblemConfiguration;
 import io.micronaut.problem.violations.ConstraintViolationThrowableProblem;
 import io.micronaut.serde.annotation.Serdeable;
 import io.micronaut.web.router.RouteAttributes;
+import io.micronaut.web.router.StatusRouteInfo;
+import io.micronaut.web.router.RouteMatch;
+import io.micronaut.web.router.ErrorRouteInfo;
 import io.micronaut.web.router.exceptions.UnsatisfiedRouteException;
 import jakarta.inject.Singleton;
 import org.zalando.problem.Problem;
@@ -137,7 +140,9 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
 
     /**
      * Whether a {@code 404} without a cause was answered by a route that matched the request: one that
-     * returned no body, as for a record that does not exist.
+     * returned no body, as for a record that does not exist. An error or status route, such as a global
+     * {@code 404} handler that answers a URL no route matches, does not count: it is not the route the
+     * client asked for.
      *
      * @param errorContext Error Context
      * @param httpStatus HTTP Status
@@ -146,7 +151,10 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
     private static boolean isMissingResource(ErrorContext errorContext, HttpStatus httpStatus) {
         return httpStatus == HttpStatus.NOT_FOUND
             && errorContext.getRootCause().isEmpty()
-            && RouteAttributes.getRouteMatch(errorContext.getRequest()).isPresent();
+            && RouteAttributes.getRouteMatch(errorContext.getRequest())
+                .map(RouteMatch::getRouteInfo)
+                .filter(route -> !(route instanceof ErrorRouteInfo) && !(route instanceof StatusRouteInfo))
+                .isPresent();
     }
 
     /**
