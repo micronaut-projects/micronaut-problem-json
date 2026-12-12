@@ -50,7 +50,7 @@ loadScripts(document, 'script');</script>
 <div class="header">
 <h1>Index</h1>
 </div>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a><span class="vertical-separator">|</span><a href="serialized-form.html">Serialized&nbsp;Form</a>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a><span class="vertical-separator">|</span><a href="serialized-form.html">Serialized&nbsp;Form</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
 <dt><a href="io/micronaut/problem/ProblemErrorResponseProcessor.html#APPLICATION_PROBLEM_JSON" class="member-name-link">APPLICATION_PROBLEM_JSON</a> - Static variable in class io.micronaut.problem.<a href="io/micronaut/problem/ProblemErrorResponseProcessor.html" title="class in io.micronaut.problem">ProblemErrorResponseProcessor</a></dt>
@@ -77,11 +77,26 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/problem/ProblemJsonErrorResponseBodyProvider.html#contentType()" class="member-name-link">contentType()</a> - Method in class io.micronaut.problem.<a href="io/micronaut/problem/ProblemJsonErrorResponseBodyProvider.html" title="class in io.micronaut.problem">ProblemJsonErrorResponseBodyProvider</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/problem/violations/ConversionErrorsAsViolationsCondition.html" class="type-name-link" title="class in io.micronaut.problem.violations">ConversionErrorsAsViolationsCondition</a> - Class in <a href="io/micronaut/problem/violations/package-summary.html">io.micronaut.problem.violations</a></dt>
+<dd>
+<div class="block">Whether <a href="io/micronaut/problem/violations/ProblemConversionErrorExceptionHandler.html" title="class in io.micronaut.problem.violations"><code>ProblemConversionErrorExceptionHandler</code></a> is a candidate: the <a href="io/micronaut/problem/conf/ProblemConfiguration.html" title="interface in io.micronaut.problem.conf"><code>ProblemConfiguration</code></a> bean, the
+application's own when it supplies one, enables <a href="io/micronaut/problem/conf/ProblemConfiguration.html#isConversionErrorsAsViolations()"><code>ProblemConfiguration.isConversionErrorsAsViolations()</code></a>.</div>
+</dd>
+<dt><a href="io/micronaut/problem/violations/ConversionErrorsAsViolationsCondition.html#%3Cinit%3E()" class="member-name-link">ConversionErrorsAsViolationsCondition()</a> - Constructor for class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/ConversionErrorsAsViolationsCondition.html" title="class in io.micronaut.problem.violations">ConversionErrorsAsViolationsCondition</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="io/micronaut/problem/violations/ProblemConversionErrorExceptionHandler.html#createViolation(io.micronaut.core.convert.exceptions.ConversionErrorException)" class="member-name-link">createViolation(ConversionErrorException)</a> - Method in class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/ProblemConversionErrorExceptionHandler.html" title="class in io.micronaut.problem.violations">ProblemConversionErrorExceptionHandler</a></dt>
+<dd>
+<div class="block">The violation names the argument only.</div>
+</dd>
 <dt><a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html#createViolation(jakarta.validation.ConstraintViolation)" class="member-name-link">createViolation(ConstraintViolation)</a> - Method in class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html" title="class in io.micronaut.problem.violations">ProblemConstraintViolationExceptionHandler</a></dt>
 <dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:D">D</h2>
 <dl class="index">
+<dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS" class="member-name-link">DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS</a> - Static variable in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
+<dd>
+<div class="block">The default conversionErrorsAsViolations value.</div>
+</dd>
 <dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#DEFAULT_ENABLED" class="member-name-link">DEFAULT_ENABLED</a> - Static variable in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
 <dd>
 <div class="block">The default enable value.</div>
@@ -89,6 +104,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#DEFAULT_STACK_TRACKE" class="member-name-link">DEFAULT_STACK_TRACKE</a> - Static variable in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
 <dd>
 <div class="block">The default stackTrace value.</div>
+</dd>
+<dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#DEFAULT_VIOLATION_FIELD_INCLUDES_METHOD" class="member-name-link">DEFAULT_VIOLATION_FIELD_INCLUDES_METHOD</a> - Static variable in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
+<dd>
+<div class="block">The default violationFieldIncludesMethod value.</div>
+</dd>
+<dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#DEFAULT_VIOLATION_STATUS" class="member-name-link">DEFAULT_VIOLATION_STATUS</a> - Static variable in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
+<dd>
+<div class="block">The default violation status.</div>
 </dd>
 <dt><a href="io/micronaut/problem/ProblemErrorResponseProcessor.html#defaultProblem(io.micronaut.http.server.exceptions.response.ErrorContext,io.micronaut.http.HttpStatus)" class="member-name-link">defaultProblem(ErrorContext, HttpStatus)</a> - Method in class io.micronaut.problem.<a href="io/micronaut/problem/ProblemErrorResponseProcessor.html" title="class in io.micronaut.problem">ProblemErrorResponseProcessor</a></dt>
 <dd>
@@ -98,6 +121,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/micronaut/problem/ProblemJsonErrorResponseBodyProvider.html#defaultProblem(io.micronaut.http.server.exceptions.response.ErrorContext,io.micronaut.http.HttpStatus)" class="member-name-link">defaultProblem(ErrorContext, HttpStatus)</a> - Method in class io.micronaut.problem.<a href="io/micronaut/problem/ProblemJsonErrorResponseBodyProvider.html" title="class in io.micronaut.problem">ProblemJsonErrorResponseBodyProvider</a></dt>
 <dd>
 <div class="block">Creates a <code>ThrowableProblem</code> when the root cause was not an exception of type <code>ThrowableProblem</code>.</div>
+</dd>
+</dl>
+<h2 class="title" id="I:F">F</h2>
+<dl class="index">
+<dt><a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html#field(jakarta.validation.Path)" class="member-name-link">field(Path)</a> - Method in class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html" title="class in io.micronaut.problem.violations">ProblemConstraintViolationExceptionHandler</a></dt>
+<dd>
+<div class="block">The field of a violation: its property path, without the method whose argument was invalid unless
+<a href="io/micronaut/problem/conf/ProblemConfiguration.html#isViolationFieldIncludesMethod()"><code>ProblemConfiguration.isViolationFieldIncludesMethod()</code></a> keeps it.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:G">G</h2>
@@ -118,9 +149,18 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/problem/violations/ConstraintViolationThrowableProblem.html#getViolations()" class="member-name-link">getViolations()</a> - Method in exception class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/ConstraintViolationThrowableProblem.html" title="class in io.micronaut.problem.violations">ConstraintViolationThrowableProblem</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/problem/conf/ProblemConfiguration.html#getViolationStatus()" class="member-name-link">getViolationStatus()</a> - Method in interface io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfiguration.html" title="interface in io.micronaut.problem.conf">ProblemConfiguration</a></dt>
+<dd>
+<div class="block">The status of a response that reports violations: a constraint violation and, when
+<a href="io/micronaut/problem/conf/ProblemConfiguration.html#isConversionErrorsAsViolations()"><code>ProblemConfiguration.isConversionErrorsAsViolations()</code></a> is enabled, a conversion error.</div>
+</dd>
+<dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#getViolationStatus()" class="member-name-link">getViolationStatus()</a> - Method in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
+<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:H">H</h2>
 <dl class="index">
+<dt><a href="io/micronaut/problem/violations/ProblemConversionErrorExceptionHandler.html#handle(io.micronaut.http.HttpRequest,io.micronaut.core.convert.exceptions.ConversionErrorException)" class="member-name-link">handle(HttpRequest, ConversionErrorException)</a> - Method in class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/ProblemConversionErrorExceptionHandler.html" title="class in io.micronaut.problem.violations">ProblemConversionErrorExceptionHandler</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html#handle(io.micronaut.http.HttpRequest,jakarta.validation.ConstraintViolationException)" class="member-name-link">handle(HttpRequest, ConstraintViolationException)</a> - Method in class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html" title="class in io.micronaut.problem.violations">ProblemConstraintViolationExceptionHandler</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/problem/ThrowableProblemHandler.html#handle(io.micronaut.http.HttpRequest,org.zalando.problem.ThrowableProblem)" class="member-name-link">handle(HttpRequest, ThrowableProblem)</a> - Method in class io.micronaut.problem.<a href="io/micronaut/problem/ThrowableProblemHandler.html" title="class in io.micronaut.problem">ThrowableProblemHandler</a></dt>
@@ -161,19 +201,41 @@ contain Error::getMessage in the problem detail.</div>
 <dd>
 <div class="block">Contains classes for rendering <code>ConstraintViolationException</code> as Problem.</div>
 </dd>
+<dt><a href="io/micronaut/problem/conf/ProblemConfiguration.html#isConversionErrorsAsViolations()" class="member-name-link">isConversionErrorsAsViolations()</a> - Method in interface io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfiguration.html" title="interface in io.micronaut.problem.conf">ProblemConfiguration</a></dt>
+<dd>
+<div class="block">Whether an argument that cannot be converted from the request (a query value that is not a number,
+a body that does not match its type) is reported as a violation of the
+argument, with <a href="io/micronaut/problem/conf/ProblemConfiguration.html#getViolationStatus()"><code>ProblemConfiguration.getViolationStatus()</code></a> as the status, instead of a problem without detail.</div>
+</dd>
+<dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#isConversionErrorsAsViolations()" class="member-name-link">isConversionErrorsAsViolations()</a> - Method in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#isEnabled()" class="member-name-link">isEnabled()</a> - Method in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/problem/conf/ProblemConfiguration.html#isStackTrace()" class="member-name-link">isStackTrace()</a> - Method in interface io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfiguration.html" title="interface in io.micronaut.problem.conf">ProblemConfiguration</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#isStackTrace()" class="member-name-link">isStackTrace()</a> - Method in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/problem/conf/ProblemConfiguration.html#isViolationFieldIncludesMethod()" class="member-name-link">isViolationFieldIncludesMethod()</a> - Method in interface io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfiguration.html" title="interface in io.micronaut.problem.conf">ProblemConfiguration</a></dt>
+<dd>
+<div class="block">Whether the field of a violation starts with the name of the method whose argument was invalid, as
+in <code>save.contact.name</code>.</div>
+</dd>
+<dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#isViolationFieldIncludesMethod()" class="member-name-link">isViolationFieldIncludesMethod()</a> - Method in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
+<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:M">M</h2>
 <dl class="index">
+<dt><a href="io/micronaut/problem/violations/ConversionErrorsAsViolationsCondition.html#matches(io.micronaut.context.condition.ConditionContext)" class="member-name-link">matches(ConditionContext)</a> - Method in class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/ConversionErrorsAsViolationsCondition.html" title="class in io.micronaut.problem.violations">ConversionErrorsAsViolationsCondition</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="io/micronaut/problem/info/MicronautProblemJsonModuleInfo.html" class="type-name-link" title="class in io.micronaut.problem.info">MicronautProblemJsonModuleInfo</a> - Class in <a href="io/micronaut/problem/info/package-summary.html">io.micronaut.problem.info</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/problem/info/MicronautProblemJsonModuleInfo.html#%3Cinit%3E()" class="member-name-link">MicronautProblemJsonModuleInfo()</a> - Constructor for class io.micronaut.problem.info.<a href="io/micronaut/problem/info/MicronautProblemJsonModuleInfo.html" title="class in io.micronaut.problem.info">MicronautProblemJsonModuleInfo</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/problem/ProblemJsonErrorResponseBodyProvider.html#MISSING_RESOURCE_DETAIL" class="member-name-link">MISSING_RESOURCE_DETAIL</a> - Static variable in class io.micronaut.problem.<a href="io/micronaut/problem/ProblemJsonErrorResponseBodyProvider.html" title="class in io.micronaut.problem">ProblemJsonErrorResponseBodyProvider</a></dt>
+<dd>
+<div class="block">The detail of a <code>404</code> answered by a route that matched the request but returned no body, which
+tells it apart from a request no route matches.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:P">P</h2>
 <dl class="index">
@@ -192,6 +254,20 @@ contain Error::getMessage in the problem detail.</div>
 <dt><a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html" class="type-name-link" title="class in io.micronaut.problem.violations">ProblemConstraintViolationExceptionHandler</a> - Class in <a href="io/micronaut/problem/violations/package-summary.html">io.micronaut.problem.violations</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html#%3Cinit%3E(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor)" class="member-name-link">ProblemConstraintViolationExceptionHandler(ErrorResponseProcessor)</a> - Constructor for class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html" title="class in io.micronaut.problem.violations">ProblemConstraintViolationExceptionHandler</a></dt>
+<dd>
+<div class="deprecation-block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span>
+<div class="deprecation-comment">Use <a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html#%3Cinit%3E(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor,io.micronaut.problem.conf.ProblemConfiguration)"><code>ProblemConstraintViolationExceptionHandler(ErrorResponseProcessor, ProblemConfiguration)</code></a> instead.</div>
+</div>
+</dd>
+<dt><a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html#%3Cinit%3E(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor,io.micronaut.problem.conf.ProblemConfiguration)" class="member-name-link">ProblemConstraintViolationExceptionHandler(ErrorResponseProcessor, ProblemConfiguration)</a> - Constructor for class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/ProblemConstraintViolationExceptionHandler.html" title="class in io.micronaut.problem.violations">ProblemConstraintViolationExceptionHandler</a></dt>
+<dd>
+<div class="block">Constructor.</div>
+</dd>
+<dt><a href="io/micronaut/problem/violations/ProblemConversionErrorExceptionHandler.html" class="type-name-link" title="class in io.micronaut.problem.violations">ProblemConversionErrorExceptionHandler</a> - Class in <a href="io/micronaut/problem/violations/package-summary.html">io.micronaut.problem.violations</a></dt>
+<dd>
+<div class="block">Reports an argument that cannot be converted from the request as a violation of that argument.</div>
+</dd>
+<dt><a href="io/micronaut/problem/violations/ProblemConversionErrorExceptionHandler.html#%3Cinit%3E(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor,io.micronaut.problem.conf.ProblemConfiguration)" class="member-name-link">ProblemConversionErrorExceptionHandler(ErrorResponseProcessor, ProblemConfiguration)</a> - Constructor for class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/ProblemConversionErrorExceptionHandler.html" title="class in io.micronaut.problem.violations">ProblemConversionErrorExceptionHandler</a></dt>
 <dd>
 <div class="block">Constructor.</div>
 </dd>
@@ -227,6 +303,11 @@ contain Error::getMessage in the problem detail.</div>
 </dl>
 <h2 class="title" id="I:S">S</h2>
 <dl class="index">
+<dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#setConversionErrorsAsViolations(boolean)" class="member-name-link">setConversionErrorsAsViolations(boolean)</a> - Method in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
+<dd>
+<div class="block">Sets whether an argument that cannot be converted from the request is reported as a violation of the
+argument, with the violation status and a message that names the argument only, not the conversion error.</div>
+</dd>
 <dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#setEnabled(boolean)" class="member-name-link">setEnabled(boolean)</a> - Method in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
 <dd>
 <div class="block">Sets whether the configuration is enabled.</div>
@@ -237,6 +318,15 @@ contain Error::getMessage in the problem detail.</div>
 <dd>&nbsp;</dd>
 <dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#setStackTrace(boolean)" class="member-name-link">setStackTrace(boolean)</a> - Method in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#setViolationFieldIncludesMethod(boolean)" class="member-name-link">setViolationFieldIncludesMethod(boolean)</a> - Method in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
+<dd>
+<div class="block">Sets whether the field of a violation starts with the name of the method whose argument was invalid
+(<code>save.contact.name</code>) or with the argument (<code>contact.name</code>).</div>
+</dd>
+<dt><a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html#setViolationStatus(io.micronaut.http.HttpStatus)" class="member-name-link">setViolationStatus(HttpStatus)</a> - Method in class io.micronaut.problem.conf.<a href="io/micronaut/problem/conf/ProblemConfigurationProperties.html" title="class in io.micronaut.problem.conf">ProblemConfigurationProperties</a></dt>
+<dd>
+<div class="block">Sets the status of a response that reports violations, such as <code>UNPROCESSABLE_ENTITY</code> (422).</div>
+</dd>
 </dl>
 <h2 class="title" id="I:T">T</h2>
 <dl class="index">
@@ -262,7 +352,7 @@ contain Error::getMessage in the problem detail.</div>
 <dt><a href="io/micronaut/problem/violations/Violation.html#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">Violation(String, String)</a> - Constructor for class io.micronaut.problem.violations.<a href="io/micronaut/problem/violations/Violation.html" title="class in io.micronaut.problem.violations">Violation</a></dt>
 <dd>&nbsp;</dd>
 </dl>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a><span class="vertical-separator">|</span><a href="serialized-form.html">Serialized&nbsp;Form</a></main>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a><span class="vertical-separator">|</span><a href="serialized-form.html">Serialized&nbsp;Form</a></main>
 </div>
 </body>
 </html>

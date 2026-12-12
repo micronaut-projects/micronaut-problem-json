@@ -105,6 +105,8 @@
         
         <div class="toc-item" style="margin-left:10px" id="toc-item-customProblem"><a href="#customProblem"><strong>5.2</strong><span>Custom Problem</span></a></div>
         
+        <div class="toc-item" style="margin-left:10px" id="toc-item-violations"><a href="#violations"><strong>5.3</strong><span>Validation Errors</span></a></div>
+        
         <div class="toc-item" style="margin-left:0px" id="toc-item-configuration"><a href="#configuration"><strong>6</strong><span>Configuration</span></a></div>
         
         <div class="toc-item" style="margin-left:0px" id="toc-item-customizingProblemErrorResponseProcessor"><a href="#customizingProblemErrorResponseProcessor"><strong>7</strong><span>Custom ProblemErrorResponseProcessor</span></a></div>
@@ -550,6 +552,111 @@ class TaskController {
 </div>
 </div>
 
+<h2 id="violations"><a class="anchor" href="#violations"></a>5.3 Validation Errors</h2>
+
+<div class='contribute-btn'>
+    <button type='button' class='btn btn-default' onclick='window.location.href="https://github.com/micronaut-projects/micronaut-problem-json/edit/5.2.x/src/main/docs/guide/usage/violations.adoc"'>
+        <i class='fa fa-pencil-square-o'></i> Improve this doc
+    </button>
+</div>
+
+
+<div class="paragraph">
+<p>A <code>ConstraintViolationException</code>, thrown when an argument fails its validation constraints, is rendered as a problem that lists each violation:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
+  "type": "https://zalando.github.io/problem/constraint-violation",
+  "title": "Constraint Violation",
+  "status": 400,
+  "violations": [{"field": "save.contact.name", "message": "must not be blank"}]
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Three settings adapt these responses for API clients, which often expect <code>422 Unprocessable Entity</code> for invalid input:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">problem.violation-status=UNPROCESSABLE_ENTITY
+problem.violation-field-includes-method=false
+problem.conversion-errors-as-violations=true</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">problem:
+  violation-status: UNPROCESSABLE_ENTITY
+  violation-field-includes-method: false
+  conversion-errors-as-violations: true</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-toml hljs" data-lang="toml">[problem]
+violation-status = "UNPROCESSABLE_ENTITY"
+violation-field-includes-method = false
+conversion-errors-as-violations = true</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-groovy-config hljs" data-lang="groovy-config">problem {
+  violationStatus = "UNPROCESSABLE_ENTITY"
+  violationFieldIncludesMethod = false
+  conversionErrorsAsViolations = true
+}</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-hocon hljs" data-lang="hocon">{
+  problem {
+    violation-status = "UNPROCESSABLE_ENTITY"
+    violation-field-includes-method = false
+    conversion-errors-as-violations = true
+  }
+}</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-json-config hljs" data-lang="json-config">{
+  "problem": {
+    "violation-status": "UNPROCESSABLE_ENTITY",
+    "violation-field-includes-method": false,
+    "conversion-errors-as-violations": true
+  }
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>violation-status</code> sets the status of a response that reports violations. It defaults to <code>BAD_REQUEST</code> (400).</p>
+</li>
+<li>
+<p><code>violation-field-includes-method: false</code> leaves the name of the method out of the field, which becomes <code>contact.name</code>. A client cannot act on the method name.</p>
+</li>
+<li>
+<p><code>conversion-errors-as-violations: true</code> reports an argument that cannot be converted from the request, such as a query value that is not a number or a body field of the wrong type, as a violation of that argument, with a message that names the argument. The message of the conversion error is left out, because it carries the message of the exception that caused it, which may describe the application&#8217;s internals; override <code>ProblemConversionErrorExceptionHandler.createViolation</code> to report more. The setting is read from the <code>ProblemConfiguration</code> bean, so it also applies when the application supplies its own. Without it, such a response is a problem without detail. A body that is not valid JSON is still answered as <code>Invalid JSON</code>.</p>
+</li>
+</ul>
+</div>
+<div class="sect1">
+<h2 id="_missing_resources">Missing resources</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A route that matches the request but returns no body answers <code>404 Not Found</code>, as a request that no route matches does. To tell the two apart, the problem of the first has the detail <code>The requested resource does not exist</code>.</p>
+</div>
+</div>
+</div>
+
 <h1 id="configuration"><a class="anchor" href="#configuration"></a>6 Configuration</h1>
 
 <div class='contribute-btn'>
@@ -592,6 +699,30 @@ class TaskController {
 <td class="tableblock halign-left valign-top"><p class="tableblock">Whether the HTTP Response should include the stack trace for instances of {@link org.zalando.problem.ThrowableProblem}. Default value (false).</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>problem.violation-status</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../api/io/micronaut/http/HttpStatus.html">HttpStatus</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sets the status of a response that reports violations, such as {@code UNPROCESSABLE_ENTITY} (422).
+ Default value {@code BAD_REQUEST} (400).</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>problem.violation-field-includes-method</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sets whether the field of a violation starts with the name of the method whose argument was invalid
+ ({@code save.contact.name}) or with the argument ({@code contact.name}). Default value
+ (true).</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>problem.conversion-errors-as-violations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sets whether an argument that cannot be converted from the request is reported as a violation of the
+ argument, with the violation status and a message that names the argument only, not the conversion error.
+ Default value
+ (false).</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
 </tbody>
 </table>
 
@@ -605,7 +736,7 @@ class TaskController {
 
 
 <div class="paragraph">
-<p>The default Problem+JSON payload does not include the <code>detail</code> field to avoid accidental information disclosure if the exception root cause is not of type <code>UnsatisfiedRouteException</code> or <code>ThrowableProblem</code>.</p>
+<p>The default Problem+JSON payload does not include the <code>detail</code> field to avoid accidental information disclosure if the exception root cause is not of type <code>UnsatisfiedRouteException</code> or <code>ThrowableProblem</code>. One more case has a <code>detail</code>: a <code>404 Not Found</code> without a cause that a route matching the request answered, for example by returning no body, has the detail <code>The requested resource does not exist</code>, which tells it from a request that no route matches (see <a href="#violations">Missing resources</a>).</p>
 </div>
 <div class="paragraph">
 <p>You can extend <a href="../api/io/micronaut/problem/ProblemJsonErrorResponseBodyProvider.html">ProblemJsonErrorResponseBodyProvider</a> to customize the behaviour:</p>

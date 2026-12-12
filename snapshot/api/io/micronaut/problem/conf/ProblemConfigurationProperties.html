@@ -62,6 +62,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#PREFIX" tabindex="0">PREFIX</a></li>
 <li><a href="#DEFAULT_ENABLED" tabindex="0">DEFAULT_ENABLED</a></li>
 <li><a href="#DEFAULT_STACK_TRACKE" tabindex="0">DEFAULT_STACK_TRACKE</a></li>
+<li><a href="#DEFAULT_VIOLATION_STATUS" tabindex="0">DEFAULT_VIOLATION_STATUS</a></li>
+<li><a href="#DEFAULT_VIOLATION_FIELD_INCLUDES_METHOD" tabindex="0">DEFAULT_VIOLATION_FIELD_INCLUDES_METHOD</a></li>
+<li><a href="#DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS" tabindex="0">DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -75,6 +78,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#setEnabled(boolean)" tabindex="0">setEnabled(boolean)</a></li>
 <li><a href="#isStackTrace()" tabindex="0">isStackTrace()</a></li>
 <li><a href="#setStackTrace(boolean)" tabindex="0">setStackTrace(boolean)</a></li>
+<li><a href="#getViolationStatus()" tabindex="0">getViolationStatus()</a></li>
+<li><a href="#setViolationStatus(io.micronaut.http.HttpStatus)" tabindex="0">setViolationStatus(HttpStatus)</a></li>
+<li><a href="#isViolationFieldIncludesMethod()" tabindex="0">isViolationFieldIncludesMethod()</a></li>
+<li><a href="#setViolationFieldIncludesMethod(boolean)" tabindex="0">setViolationFieldIncludesMethod(boolean)</a></li>
+<li><a href="#isConversionErrorsAsViolations()" tabindex="0">isConversionErrorsAsViolations()</a></li>
+<li><a href="#setConversionErrorsAsViolations(boolean)" tabindex="0">setConversionErrorsAsViolations(boolean)</a></li>
 </ol>
 </li>
 </ol>
@@ -119,18 +128,33 @@ implements <a href="ProblemConfiguration.html" title="interface in io.micronaut.
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final boolean</code></div>
-<div class="col-second even-row-color"><code><a href="#DEFAULT_ENABLED" class="member-name-link">DEFAULT_ENABLED</a></code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS" class="member-name-link">DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The default enable value.</div>
+<div class="block">The default conversionErrorsAsViolations value.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final boolean</code></div>
-<div class="col-second odd-row-color"><code><a href="#DEFAULT_STACK_TRACKE" class="member-name-link">DEFAULT_STACK_TRACKE</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#DEFAULT_ENABLED" class="member-name-link">DEFAULT_ENABLED</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">The default enable value.</div>
+</div>
+<div class="col-first even-row-color"><code>static final boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_STACK_TRACKE" class="member-name-link">DEFAULT_STACK_TRACKE</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The default stackTrace value.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PREFIX" class="member-name-link">PREFIX</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#DEFAULT_VIOLATION_FIELD_INCLUDES_METHOD" class="member-name-link">DEFAULT_VIOLATION_FIELD_INCLUDES_METHOD</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The default violationFieldIncludesMethod value.</div>
+</div>
+<div class="col-first even-row-color"><code>static final io.micronaut.http.HttpStatus</code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_VIOLATION_STATUS" class="member-name-link">DEFAULT_VIOLATION_STATUS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The default violation status.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PREFIX" class="member-name-link">PREFIX</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -158,12 +182,37 @@ implements <a href="ProblemConfiguration.html" title="interface in io.micronaut.
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>io.micronaut.http.HttpStatus</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getViolationStatus()" class="member-name-link">getViolationStatus</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The status of a response that reports violations: a constraint violation and, when
+<a href="ProblemConfiguration.html#isConversionErrorsAsViolations()"><code>ProblemConfiguration.isConversionErrorsAsViolations()</code></a> is enabled, a conversion error.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isConversionErrorsAsViolations()" class="member-name-link">isConversionErrorsAsViolations</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Whether an argument that cannot be converted from the request (a query value that is not a number,
+a body that does not match its type) is reported as a violation of the
+argument, with <a href="ProblemConfiguration.html#getViolationStatus()"><code>ProblemConfiguration.getViolationStatus()</code></a> as the status, instead of a problem without detail.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEnabled()" class="member-name-link">isEnabled</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isStackTrace()" class="member-name-link">isStackTrace</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isViolationFieldIncludesMethod()" class="member-name-link">isViolationFieldIncludesMethod</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Whether the field of a violation starts with the name of the method whose argument was invalid, as
+in <code>save.contact.name</code>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setConversionErrorsAsViolations(boolean)" class="member-name-link">setConversionErrorsAsViolations</a><wbr>(boolean&nbsp;conversionErrorsAsViolations)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets whether an argument that cannot be converted from the request is reported as a violation of the
+argument, with the violation status and a message that names the argument only, not the conversion error.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setEnabled(boolean)" class="member-name-link">setEnabled</a><wbr>(boolean&nbsp;enabled)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -172,6 +221,17 @@ implements <a href="ProblemConfiguration.html" title="interface in io.micronaut.
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setStackTrace(boolean)" class="member-name-link">setStackTrace</a><wbr>(boolean&nbsp;stackTrace)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setViolationFieldIncludesMethod(boolean)" class="member-name-link">setViolationFieldIncludesMethod</a><wbr>(boolean&nbsp;violationFieldIncludesMethod)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets whether the field of a violation starts with the name of the method whose argument was invalid
+(<code>save.contact.name</code>) or with the argument (<code>contact.name</code>).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setViolationStatus(io.micronaut.http.HttpStatus)" class="member-name-link">setViolationStatus</a><wbr>(io.micronaut.http.HttpStatus&nbsp;violationStatus)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the status of a response that reports violations, such as <code>UNPROCESSABLE_ENTITY</code> (422).</div>
+</div>
 </div>
 </div>
 </div>
@@ -233,6 +293,49 @@ implements <a href="ProblemConfiguration.html" title="interface in io.micronaut.
 <dd>
 <ul class="tag-list">
 <li><a href="../../../../constant-values.html#io.micronaut.problem.conf.ProblemConfigurationProperties.DEFAULT_STACK_TRACKE">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="DEFAULT_VIOLATION_STATUS">
+<h3>DEFAULT_VIOLATION_STATUS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">io.micronaut.http.HttpStatus</span>&nbsp;<span class="element-name">DEFAULT_VIOLATION_STATUS</span></div>
+<div class="block">The default violation status.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="DEFAULT_VIOLATION_FIELD_INCLUDES_METHOD">
+<h3>DEFAULT_VIOLATION_FIELD_INCLUDES_METHOD</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">DEFAULT_VIOLATION_FIELD_INCLUDES_METHOD</span></div>
+<div class="block">The default violationFieldIncludesMethod value.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../constant-values.html#io.micronaut.problem.conf.ProblemConfigurationProperties.DEFAULT_VIOLATION_FIELD_INCLUDES_METHOD">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS">
+<h3>DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS</span></div>
+<div class="block">The default conversionErrorsAsViolations value.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../constant-values.html#io.micronaut.problem.conf.ProblemConfigurationProperties.DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS">Constant Field Values</a></li>
 </ul>
 </dd>
 </dl>
@@ -310,6 +413,113 @@ implements <a href="ProblemConfiguration.html" title="interface in io.micronaut.
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>stackTrace</code> - Whether the HTTP Response should include the stack trace for instances of <code>ThrowableProblem</code>. Default value (<a href="#DEFAULT_STACK_TRACKE">false</a>).</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getViolationStatus()">
+<h3>getViolationStatus</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">io.micronaut.http.HttpStatus</span>&nbsp;<span class="element-name">getViolationStatus</span>()</div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="ProblemConfiguration.html#getViolationStatus()">ProblemConfiguration</a></code></span></div>
+<div class="block">The status of a response that reports violations: a constraint violation and, when
+<a href="ProblemConfiguration.html#isConversionErrorsAsViolations()"><code>ProblemConfiguration.isConversionErrorsAsViolations()</code></a> is enabled, a conversion error.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="ProblemConfiguration.html#getViolationStatus()">getViolationStatus</a></code>&nbsp;in interface&nbsp;<code><a href="ProblemConfiguration.html" title="interface in io.micronaut.problem.conf">ProblemConfiguration</a></code></dd>
+<dt>Returns:</dt>
+<dd>The status, <code>HttpStatus.BAD_REQUEST</code> unless configured</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setViolationStatus(io.micronaut.http.HttpStatus)">
+<h3>setViolationStatus</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setViolationStatus</span><wbr><span class="parameters">(io.micronaut.http.HttpStatus&nbsp;violationStatus)</span></div>
+<div class="block">Sets the status of a response that reports violations, such as <code>UNPROCESSABLE_ENTITY</code> (422).
+Default value <code>BAD_REQUEST</code> (400).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>violationStatus</code> - The status</dd>
+<dt>Since:</dt>
+<dd>5.2.0</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isViolationFieldIncludesMethod()">
+<h3>isViolationFieldIncludesMethod</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isViolationFieldIncludesMethod</span>()</div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="ProblemConfiguration.html#isViolationFieldIncludesMethod()">ProblemConfiguration</a></code></span></div>
+<div class="block">Whether the field of a violation starts with the name of the method whose argument was invalid, as
+in <code>save.contact.name</code>. The method is an implementation detail a client cannot act on, so it
+can be left out: <code>contact.name</code>.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="ProblemConfiguration.html#isViolationFieldIncludesMethod()">isViolationFieldIncludesMethod</a></code>&nbsp;in interface&nbsp;<code><a href="ProblemConfiguration.html" title="interface in io.micronaut.problem.conf">ProblemConfiguration</a></code></dd>
+<dt>Returns:</dt>
+<dd>Whether the field includes the method name, true unless configured</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setViolationFieldIncludesMethod(boolean)">
+<h3>setViolationFieldIncludesMethod</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setViolationFieldIncludesMethod</span><wbr><span class="parameters">(boolean&nbsp;violationFieldIncludesMethod)</span></div>
+<div class="block">Sets whether the field of a violation starts with the name of the method whose argument was invalid
+(<code>save.contact.name</code>) or with the argument (<code>contact.name</code>). Default value
+(<a href="#DEFAULT_VIOLATION_FIELD_INCLUDES_METHOD">true</a>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>violationFieldIncludesMethod</code> - Whether the field includes the method name</dd>
+<dt>Since:</dt>
+<dd>5.2.0</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isConversionErrorsAsViolations()">
+<h3>isConversionErrorsAsViolations</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isConversionErrorsAsViolations</span>()</div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="ProblemConfiguration.html#isConversionErrorsAsViolations()">ProblemConfiguration</a></code></span></div>
+<div class="block">Whether an argument that cannot be converted from the request (a query value that is not a number,
+a body that does not match its type) is reported as a violation of the
+argument, with <a href="ProblemConfiguration.html#getViolationStatus()"><code>ProblemConfiguration.getViolationStatus()</code></a> as the status, instead of a problem without detail. The
+message of the violation names the argument only (<code>Failed to convert argument [pages]</code>): the
+conversion error is left out, because it carries the message of its cause, which may describe the
+application's internals.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="ProblemConfiguration.html#isConversionErrorsAsViolations()">isConversionErrorsAsViolations</a></code>&nbsp;in interface&nbsp;<code><a href="ProblemConfiguration.html" title="interface in io.micronaut.problem.conf">ProblemConfiguration</a></code></dd>
+<dt>Returns:</dt>
+<dd>Whether conversion errors are reported as violations, false unless configured</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setConversionErrorsAsViolations(boolean)">
+<h3>setConversionErrorsAsViolations</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setConversionErrorsAsViolations</span><wbr><span class="parameters">(boolean&nbsp;conversionErrorsAsViolations)</span></div>
+<div class="block">Sets whether an argument that cannot be converted from the request is reported as a violation of the
+argument, with the violation status and a message that names the argument only, not the conversion error.
+Default value
+(<a href="#DEFAULT_CONVERSION_ERRORS_AS_VIOLATIONS">false</a>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>conversionErrorsAsViolations</code> - Whether conversion errors are reported as violations</dd>
+<dt>Since:</dt>
+<dd>5.2.0</dd>
 </dl>
 </div>
 </section>

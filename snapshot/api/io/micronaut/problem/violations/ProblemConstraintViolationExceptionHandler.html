@@ -59,12 +59,14 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor)" tabindex="0">ProblemConstraintViolationExceptionHandler(ErrorResponseProcessor)</a></li>
+<li><a href="#%3Cinit%3E(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor,io.micronaut.problem.conf.ProblemConfiguration)" tabindex="0">ProblemConstraintViolationExceptionHandler(ErrorResponseProcessor, ProblemConfiguration)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#handle(io.micronaut.http.HttpRequest,jakarta.validation.ConstraintViolationException)" tabindex="0">handle(HttpRequest, ConstraintViolationException)</a></li>
 <li><a href="#createViolation(jakarta.validation.ConstraintViolation)" tabindex="0">createViolation(ConstraintViolation)</a></li>
+<li><a href="#field(jakarta.validation.Path)" tabindex="0">field(Path)</a></li>
 </ol>
 </li>
 </ol>
@@ -111,6 +113,13 @@ implements io.micronaut.http.server.exceptions.ExceptionHandler&lt;jakarta.valid
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor)" class="member-name-link">ProblemConstraintViolationExceptionHandler</a><wbr>(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor&lt;?&gt;&nbsp;responseProcessor)</code></div>
 <div class="col-last even-row-color">
+<div class="block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span>
+<div class="deprecation-comment">Use <a href="#%3Cinit%3E(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor,io.micronaut.problem.conf.ProblemConfiguration)"><code>ProblemConstraintViolationExceptionHandler(ErrorResponseProcessor, ProblemConfiguration)</code></a> instead.</div>
+</div>
+</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor,io.micronaut.problem.conf.ProblemConfiguration)" class="member-name-link">ProblemConstraintViolationExceptionHandler</a><wbr>(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor&lt;?&gt;&nbsp;responseProcessor,
+ <a href="../conf/ProblemConfiguration.html" title="interface in io.micronaut.problem.conf">ProblemConfiguration</a>&nbsp;configuration)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Constructor.</div>
 </div>
 </div>
@@ -130,10 +139,16 @@ implements io.micronaut.http.server.exceptions.ExceptionHandler&lt;jakarta.valid
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected @NonNull <a href="Violation.html" title="class in io.micronaut.problem.violations">Violation</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createViolation(jakarta.validation.ConstraintViolation)" class="member-name-link">createViolation</a><wbr>(@NonNull jakarta.validation.ConstraintViolation&lt;?&gt;&nbsp;constraintViolation)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>io.micronaut.http.HttpResponse<wbr>&lt;?&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handle(io.micronaut.http.HttpRequest,jakarta.validation.ConstraintViolationException)" class="member-name-link">handle</a><wbr>(io.micronaut.http.HttpRequest&nbsp;request,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected @NonNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#field(jakarta.validation.Path)" class="member-name-link">field</a><wbr>(@NonNull jakarta.validation.Path&nbsp;propertyPath)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The field of a violation: its property path, without the method whose argument was invalid unless
+<a href="../conf/ProblemConfiguration.html#isViolationFieldIncludesMethod()"><code>ProblemConfiguration.isViolationFieldIncludesMethod()</code></a> keeps it.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>io.micronaut.http.HttpResponse<wbr>&lt;?&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handle(io.micronaut.http.HttpRequest,jakarta.validation.ConstraintViolationException)" class="member-name-link">handle</a><wbr>(io.micronaut.http.HttpRequest&nbsp;request,
  jakarta.validation.ConstraintViolationException&nbsp;exception)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -155,11 +170,34 @@ implements io.micronaut.http.server.exceptions.ExceptionHandler&lt;jakarta.valid
 <section class="detail" id="&lt;init&gt;(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor)">
 <h3>ProblemConstraintViolationExceptionHandler</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ProblemConstraintViolationExceptionHandler</span><wbr><span class="parameters">(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor&lt;?&gt;&nbsp;responseProcessor)</span></div>
+<div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html#since()" title="class or interface in java.lang" class="external-link">since</a>="5.2.0",
+            <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html#forRemoval()" title="class or interface in java.lang" class="external-link">forRemoval</a>=true)
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name">ProblemConstraintViolationExceptionHandler</span><wbr><span class="parameters">(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor&lt;?&gt;&nbsp;responseProcessor)</span></div>
+<div class="deprecation-block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span>
+<div class="deprecation-comment">Use <a href="#%3Cinit%3E(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor,io.micronaut.problem.conf.ProblemConfiguration)"><code>ProblemConstraintViolationExceptionHandler(ErrorResponseProcessor, ProblemConfiguration)</code></a> instead.</div>
+</div>
 <div class="block">Constructor.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>responseProcessor</code> - Error Response Processor</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor,io.micronaut.problem.conf.ProblemConfiguration)">
+<h3>ProblemConstraintViolationExceptionHandler</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Inject
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name">ProblemConstraintViolationExceptionHandler</span><wbr><span class="parameters">(io.micronaut.http.server.exceptions.response.ErrorResponseProcessor&lt;?&gt;&nbsp;responseProcessor,
+ <a href="../conf/ProblemConfiguration.html" title="interface in io.micronaut.problem.conf">ProblemConfiguration</a>&nbsp;configuration)</span></div>
+<div class="block">Constructor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>responseProcessor</code> - Error Response Processor</dd>
+<dd><code>configuration</code> - Problem configuration</dd>
+<dt>Since:</dt>
+<dd>5.2.0</dd>
 </dl>
 </div>
 </section>
@@ -195,6 +233,24 @@ implements io.micronaut.http.server.exceptions.ExceptionHandler&lt;jakarta.valid
 <dd><code>constraintViolation</code> - Constraint Violation</dd>
 <dt>Returns:</dt>
 <dd>A Violation</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="field(jakarta.validation.Path)">
+<h3>field</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">@NonNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">field</span><wbr><span class="parameters">(@NonNull jakarta.validation.Path&nbsp;propertyPath)</span></div>
+<div class="block">The field of a violation: its property path, without the method whose argument was invalid unless
+<a href="../conf/ProblemConfiguration.html#isViolationFieldIncludesMethod()"><code>ProblemConfiguration.isViolationFieldIncludesMethod()</code></a> keeps it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>propertyPath</code> - The property path of the violation</dd>
+<dt>Returns:</dt>
+<dd>The field</dd>
+<dt>Since:</dt>
+<dd>5.2.0</dd>
 </dl>
 </div>
 </section>
