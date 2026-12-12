@@ -688,6 +688,15 @@ conversion-errors-as-violations = true</code></pre>
 </thead>
 <tbody>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>problem.conversion-errors-as-violations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sets whether an argument that cannot be converted from the request is reported as a violation of the
+ argument, with the violation status and a message that names the argument only, not the conversion error.
+ Default value
+ (false).</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>problem.enabled</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sets whether the configuration is enabled. Default value true.</p></td>
@@ -700,13 +709,6 @@ conversion-errors-as-violations = true</code></pre>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>problem.violation-status</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../api/io/micronaut/http/HttpStatus.html">HttpStatus</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Sets the status of a response that reports violations, such as {@code UNPROCESSABLE_ENTITY} (422).
- Default value {@code BAD_REQUEST} (400).</p></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>problem.violation-field-includes-method</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sets whether the field of a violation starts with the name of the method whose argument was invalid
@@ -715,12 +717,10 @@ conversion-errors-as-violations = true</code></pre>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>problem.conversion-errors-as-violations</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Sets whether an argument that cannot be converted from the request is reported as a violation of the
- argument, with the violation status and a message that names the argument only, not the conversion error.
- Default value
- (false).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>problem.violation-status</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../api/io/micronaut/http/HttpStatus.html">HttpStatus</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sets the status of a response that reports violations, such as {@code UNPROCESSABLE_ENTITY} (422).
+ Default value {@code BAD_REQUEST} (400).</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
