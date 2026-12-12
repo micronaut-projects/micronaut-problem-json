@@ -8,6 +8,7 @@ usage:
   title: Usage
   problemBuilder: Problem Builder
   customProblem: Custom Problem
+  violations: Validation Errors
 configuration: Configuration
 customizingProblemErrorResponseProcessor: Custom ProblemErrorResponseProcessor
 repository: Repository
