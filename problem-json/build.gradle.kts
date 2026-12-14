@@ -22,5 +22,6 @@ dependencies {
     testAnnotationProcessor(mn.micronaut.inject.java)
     testImplementation(mnTest.micronaut.test.junit5)
     testImplementation(mnSerde.micronaut.serde.jackson)
+    testImplementation(mn.reactor)
     testRuntimeOnly(mnTest.junit.jupiter.engine)
 }
