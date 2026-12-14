@@ -178,6 +178,8 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
 
     @Serdeable
     static final class ThrowableProblemWithoutStacktrace implements Problem {
+        private static final String REACTOR_ON_ASSEMBLY_EXCEPTION = "reactor.core.publisher.FluxOnAssembly$OnAssemblyException";
+
         final ThrowableProblem problem;
 
         ThrowableProblemWithoutStacktrace(ThrowableProblem problem) {
@@ -190,17 +192,22 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
             return problem;
         }
 
+        /**
+         * The suppressed exceptions of the problem, without the traceback that Reactor adds in operator debug mode,
+         * which describes the server's internals. Omitted from the response when empty.
+         *
+         * @return The suppressed exceptions to render
+         */
         @JsonProperty("suppressed")
         @JsonInclude(JsonInclude.Include.NON_EMPTY)
         public Throwable[] getSuppressed() {
-            Throwable[] filtered = Arrays.stream(problem.getSuppressed())
+            return Arrays.stream(problem.getSuppressed())
                 .filter(throwable -> !isReactorTraceback(throwable))
                 .toArray(Throwable[]::new);
-            return filtered.length == 0 ? null : filtered;
         }
 
-        private boolean isReactorTraceback(Throwable throwable) {
-            return throwable.getClass().getName().equals("reactor.core.publisher.FluxOnAssembly$OnAssemblyException");
+        private static boolean isReactorTraceback(Throwable throwable) {
+            return REACTOR_ON_ASSEMBLY_EXCEPTION.equals(throwable.getClass().getName());
         }
 
         // delegate Problem methods for best compatibility
@@ -235,5 +242,4 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
             return problem.getParameters();
         }
     }
-
 }
