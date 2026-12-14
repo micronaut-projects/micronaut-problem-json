@@ -40,6 +40,7 @@ import org.zalando.problem.ThrowableProblem;
 import java.net.URI;
 import java.util.Arrays;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * {@link JsonErrorResponseBodyProvider} to respond {@link Problem} responses.
@@ -175,7 +176,14 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
 
     @Serdeable
     static final class ThrowableProblemWithoutStacktrace implements Problem {
-        private static final String REACTOR_ON_ASSEMBLY_EXCEPTION = "reactor.core.publisher.FluxOnAssembly$OnAssemblyException";
+        /**
+         * Suppressed exceptions that runtimes attach to record where an exception travelled, rather than errors of
+         * the application: Reactor's traceback in operator debug mode, and the guest language stack trace of Truffle
+         * languages such as GraalPy.
+         */
+        private static final Set<String> RUNTIME_TRACEBACKS = Set.of(
+            "reactor.core.publisher.FluxOnAssembly$OnAssemblyException",
+            "com.oracle.truffle.api.TruffleStackTrace$LazyStackTrace");
 
         final ThrowableProblem problem;
 
@@ -190,8 +198,8 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
         }
 
         /**
-         * The suppressed exceptions of the problem, without the traceback that Reactor adds in operator debug mode,
-         * which describes the server's internals. Omitted from the response when empty.
+         * The suppressed exceptions of the problem, without the tracebacks that runtimes such as Reactor add,
+         * which describe the server's internals. Omitted from the response when empty.
          *
          * @return The suppressed exceptions to render
          */
@@ -199,12 +207,12 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
         @JsonInclude(JsonInclude.Include.NON_EMPTY)
         public Throwable[] getSuppressed() {
             return Arrays.stream(problem.getSuppressed())
-                .filter(throwable -> !isReactorTraceback(throwable))
+                .filter(throwable -> !isRuntimeTraceback(throwable))
                 .toArray(Throwable[]::new);
         }
 
-        private static boolean isReactorTraceback(Throwable throwable) {
-            return REACTOR_ON_ASSEMBLY_EXCEPTION.equals(throwable.getClass().getName());
+        private static boolean isRuntimeTraceback(Throwable throwable) {
+            return RUNTIME_TRACEBACKS.contains(throwable.getClass().getName());
         }
 
         // delegate Problem methods for best compatibility
