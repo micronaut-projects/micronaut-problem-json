@@ -333,6 +333,30 @@ class ProductController {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-python hljs" data-lang="python">from java.net import URI
+from micronaut.http import HttpStatus
+from micronaut.http.annotation import Controller, Get, Status
+from micronaut.problem import HttpStatusType
+from org.zalando.problem import Problem
+
+
+@Controller("/product")
+class ProductController:
+
+    @Get
+    @Status(HttpStatus.OK)
+    def index(self) -&gt; None:
+        raise Problem.builder() \
+            .withType(URI.create("https://example.org/out-of-stock")) \
+            .withTitle("Out of Stock") \
+            .withStatus(HttpStatusType(HttpStatus.BAD_REQUEST)) \
+            .withDetail("Item B00027Y5QG is no longer available") \
+            .with_("product", "B00027Y5QG") \
+            .build()</code></pre>
+</div>
+</div>
 <div class="admonitionblock note lang-python">
 <table>
 <tr>
@@ -340,11 +364,12 @@ class ProductController {
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-This example is Java, Kotlin and Groovy only. A Java <code>Problem</code> that Python builds and raises reaches the server
-carrying Truffle&#8217;s <code>LazyStackTrace</code> among its suppressed exceptions, which the problem+json body cannot serialize, so the
-client receives a 500 instead of the problem response
-(<a href="https://github.com/micronaut-projects/micronaut-core/issues/13583">micronaut-core#13583</a>). In Python, declare the problem
-as a class extending <code>AbstractThrowableProblem</code> and raise that, as shown in <a href="#customProblem">Custom Problem</a>.
+A Java <code>Problem</code> that Python builds and raises reaches the server carrying Truffle&#8217;s <code>LazyStackTrace</code> among its
+suppressed exceptions. With <code>problem.stack-trace</code> disabled, the default, the response leaves it out. With
+<code>problem.stack-trace</code> enabled the problem is rendered as it is, the problem+json body cannot serialize the
+<code>LazyStackTrace</code>, and the client receives a 500 instead of the problem response
+(<a href="https://github.com/micronaut-projects/micronaut-core/issues/13583">micronaut-core#13583</a>). To include stack traces, declare
+the problem as a class extending <code>AbstractThrowableProblem</code> and raise that, as shown in <a href="#customProblem">Custom Problem</a>.
 </td>
 </tr>
 </table>
