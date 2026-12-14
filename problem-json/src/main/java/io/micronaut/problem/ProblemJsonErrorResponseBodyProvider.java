@@ -16,6 +16,8 @@
 package io.micronaut.problem;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import org.jspecify.annotations.NonNull;
 import io.micronaut.http.HttpResponse;
@@ -24,7 +26,6 @@ import io.micronaut.http.server.exceptions.response.Error;
 import io.micronaut.http.server.exceptions.response.ErrorContext;
 import io.micronaut.http.server.exceptions.response.JsonErrorResponseBodyProvider;
 import io.micronaut.problem.conf.ProblemConfiguration;
-import io.micronaut.problem.violations.ConstraintViolationThrowableProblem;
 import io.micronaut.serde.annotation.Serdeable;
 import io.micronaut.web.router.RouteAttributes;
 import io.micronaut.web.router.StatusRouteInfo;
@@ -37,7 +38,9 @@ import org.zalando.problem.StatusType;
 import org.zalando.problem.ThrowableProblem;
 
 import java.net.URI;
+import java.util.Arrays;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * {@link JsonErrorResponseBodyProvider} to respond {@link Problem} responses.
@@ -85,11 +88,9 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
             .orElseGet(() -> defaultProblem(errorContext, response.getStatus()));
         if (stackTraceConfig) {
             return throwableProblem;
-        } else if (throwableProblem instanceof ConstraintViolationThrowableProblem) {
-            return throwableProblem;
-        } else {
-            return new ThrowableProblemWithoutStacktrace(throwableProblem);
         }
+        // constraint violations are wrapped too, so their suppressed exceptions are filtered the same way
+        return new ThrowableProblemWithoutStacktrace(throwableProblem);
     }
 
     /**
@@ -175,6 +176,15 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
 
     @Serdeable
     static final class ThrowableProblemWithoutStacktrace implements Problem {
+        /**
+         * Suppressed exceptions that runtimes attach to record where an exception travelled, rather than errors of
+         * the application: Reactor's traceback in operator debug mode, and the guest language stack trace of Truffle
+         * languages such as GraalPy.
+         */
+        private static final Set<String> RUNTIME_TRACEBACKS = Set.of(
+            "reactor.core.publisher.FluxOnAssembly$OnAssemblyException",
+            "com.oracle.truffle.api.TruffleStackTrace$LazyStackTrace");
+
         final ThrowableProblem problem;
 
         ThrowableProblemWithoutStacktrace(ThrowableProblem problem) {
@@ -182,9 +192,27 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
         }
 
         @JsonUnwrapped
-        @JsonIgnoreProperties(value = {"stackTrace", "localizedMessage", "message", "type", "title", "status", "detail", "instance", "parameters"})
+        @JsonIgnoreProperties(value = {"stackTrace", "localizedMessage", "message", "type", "title", "status", "detail", "instance", "parameters", "suppressed"})
         public ThrowableProblem getProblem() {
             return problem;
+        }
+
+        /**
+         * The suppressed exceptions of the problem, without the tracebacks that runtimes such as Reactor add,
+         * which describe the server's internals. Omitted from the response when empty.
+         *
+         * @return The suppressed exceptions to render
+         */
+        @JsonProperty("suppressed")
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        public Throwable[] getSuppressed() {
+            return Arrays.stream(problem.getSuppressed())
+                .filter(throwable -> !isRuntimeTraceback(throwable))
+                .toArray(Throwable[]::new);
+        }
+
+        private static boolean isRuntimeTraceback(Throwable throwable) {
+            return RUNTIME_TRACEBACKS.contains(throwable.getClass().getName());
         }
 
         // delegate Problem methods for best compatibility
