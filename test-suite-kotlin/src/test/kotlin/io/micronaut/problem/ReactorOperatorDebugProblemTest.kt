@@ -1,5 +1,6 @@
 package io.micronaut.problem
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import io.micronaut.context.annotation.Property
 import io.micronaut.context.annotation.Requires
 import io.micronaut.http.HttpHeaders.ACCEPT
@@ -11,6 +12,9 @@ import io.micronaut.http.annotation.Get
 import io.micronaut.http.client.HttpClient
 import io.micronaut.http.client.annotation.Client
 import io.micronaut.http.client.exceptions.HttpClientResponseException
+import io.micronaut.problem.violations.ConstraintViolationThrowableProblem
+import io.micronaut.problem.violations.Violation
+import io.micronaut.serde.annotation.Serdeable
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest
 import jakarta.inject.Inject
 import kotlinx.coroutines.Dispatchers
@@ -31,15 +35,38 @@ class ReactorOperatorDebugProblemTest {
 
     @Test
     fun suspendFunctionProblemDoesNotLeakTracebackInOperatorDebugMode() {
-        assertNoTracebackLeak("/operator-debug/suspend")
+        val body = problemBody("/operator-debug/suspend")
+        assertValidationProblem(body)
+        Assertions.assertFalse(body.containsKey("suppressed"))
     }
 
     @Test
     fun monoProblemDoesNotLeakTracebackInOperatorDebugMode() {
-        assertNoTracebackLeak("/operator-debug/mono")
+        val body = problemBody("/operator-debug/mono")
+        assertValidationProblem(body)
+        Assertions.assertFalse(body.containsKey("suppressed"))
     }
 
-    private fun assertNoTracebackLeak(path: String) {
+    @Test
+    fun applicationSuppressedExceptionIsKeptInOperatorDebugMode() {
+        val body = problemBody("/operator-debug/mono-with-suppressed")
+        assertValidationProblem(body)
+        val suppressed = body["suppressed"] as List<*>
+        Assertions.assertEquals(1, suppressed.size)
+        Assertions.assertEquals(APPLICATION_DETAIL, (suppressed[0] as Map<*, *>)["message"])
+    }
+
+    @Test
+    fun constraintViolationProblemDoesNotLeakTracebackInOperatorDebugMode() {
+        val body = problemBody("/operator-debug/violation")
+        Assertions.assertEquals(ConstraintViolationThrowableProblem.TYPE_VALUE, body["type"])
+        Assertions.assertEquals("Constraint Violation", body["title"])
+        Assertions.assertEquals(400, body["status"])
+        Assertions.assertEquals(listOf(mapOf("field" to "name", "message" to "must not be blank")), body["violations"])
+        Assertions.assertFalse(body.containsKey("suppressed"))
+    }
+
+    private fun problemBody(path: String): Map<*, *> {
         val client = httpClient.toBlocking()
 
         Hooks.onOperatorDebug()
@@ -56,14 +83,16 @@ class ReactorOperatorDebugProblemTest {
 
             val bodyOptional = e.response.getBody(Map::class.java)
             Assertions.assertTrue(bodyOptional.isPresent)
-            val body = bodyOptional.get()
-            Assertions.assertEquals("about:blank", body["type"])
-            Assertions.assertEquals("Validation error", body["title"])
-            Assertions.assertEquals(400, body["status"])
-            Assertions.assertFalse(body.containsKey("suppressed"))
+            return bodyOptional.get()
         } finally {
             Hooks.resetOnOperatorDebug()
         }
+    }
+
+    private fun assertValidationProblem(body: Map<*, *>) {
+        Assertions.assertEquals("about:blank", body["type"])
+        Assertions.assertEquals("Validation error", body["title"])
+        Assertions.assertEquals(400, body["status"])
     }
 
     @Requires(property = "spec.name", value = "ReactorOperatorDebugProblemTest")
@@ -81,10 +110,37 @@ class ReactorOperatorDebugProblemTest {
             Mono.just("value")
                 .map<String> { throw validationProblem() }
 
+        @Get(uri = "/mono-with-suppressed", produces = [MediaType.APPLICATION_JSON_PROBLEM])
+        fun monoWithSuppressedDebug(): Mono<String> =
+            Mono.just("value")
+                .map<String> {
+                    val problem = validationProblem()
+                    problem.addSuppressed(ApplicationException(APPLICATION_DETAIL))
+                    throw problem
+                }
+
+        @Get(uri = "/violation", produces = [MediaType.APPLICATION_JSON_PROBLEM])
+        fun violationDebug(): Mono<String> =
+            Mono.just("value")
+                .map<String> {
+                    throw ConstraintViolationThrowableProblem(
+                        HttpStatusType(HttpStatus.BAD_REQUEST),
+                        listOf(Violation("name", "must not be blank"))
+                    )
+                }
+
         private fun validationProblem(): ThrowableProblem =
             Problem.builder()
                 .withTitle("Validation error")
                 .withStatus(HttpStatusType(HttpStatus.BAD_REQUEST))
                 .build()
     }
+
+    companion object {
+        const val APPLICATION_DETAIL = "application detail"
+    }
 }
+
+@Serdeable
+@JsonIgnoreProperties("stackTrace", "localizedMessage", "cause", "suppressed")
+class ApplicationException(message: String) : RuntimeException(message)

@@ -26,7 +26,6 @@ import io.micronaut.http.server.exceptions.response.Error;
 import io.micronaut.http.server.exceptions.response.ErrorContext;
 import io.micronaut.http.server.exceptions.response.JsonErrorResponseBodyProvider;
 import io.micronaut.problem.conf.ProblemConfiguration;
-import io.micronaut.problem.violations.ConstraintViolationThrowableProblem;
 import io.micronaut.serde.annotation.Serdeable;
 import io.micronaut.web.router.RouteAttributes;
 import io.micronaut.web.router.StatusRouteInfo;
@@ -88,11 +87,9 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
             .orElseGet(() -> defaultProblem(errorContext, response.getStatus()));
         if (stackTraceConfig) {
             return throwableProblem;
-        } else if (throwableProblem instanceof ConstraintViolationThrowableProblem) {
-            return throwableProblem;
-        } else {
-            return new ThrowableProblemWithoutStacktrace(throwableProblem);
         }
+        // constraint violations are wrapped too, so their suppressed exceptions are filtered the same way
+        return new ThrowableProblemWithoutStacktrace(throwableProblem);
     }
 
     /**
