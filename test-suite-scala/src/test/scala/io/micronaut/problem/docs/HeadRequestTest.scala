@@ -1,12 +1,12 @@
 package io.micronaut.problem.docs
 
 import io.micronaut.core.`type`.Argument
-import io.micronaut.http.HttpRequest
 import io.micronaut.http.client.HttpClient
 import io.micronaut.http.client.annotation.Client
 import io.micronaut.http.client.exceptions.HttpClientResponseException
+import io.micronaut.http.{HttpRequest, HttpStatus}
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest
-import org.junit.jupiter.api.Assertions.{assertFalse, assertThrows}
+import org.junit.jupiter.api.Assertions.{assertEquals, assertFalse, assertThrows}
 import org.junit.jupiter.api.Test
 
 @MicronautTest
@@ -24,5 +24,6 @@ class HeadRequestTest(@Client("/") httpClient: HttpClient):
         )
     )
 
+    assertEquals(HttpStatus.NOT_FOUND, e.getStatus)
     assertFalse(e.getResponse.getContentType.isPresent)
     assertFalse(e.getResponse.getBody.isPresent)
