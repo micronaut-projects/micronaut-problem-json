@@ -35,13 +35,3 @@ include 'test-suite-groovy'
 include 'test-suite-kotlin'
 include 'test-suite-python'
 include 'test-suite-typescript'
-
-dependencyResolutionManagement {
-    repositories {
-        maven {
-            name = providers.gradleProperty('mavenCentralMirrorName').get()
-            url = uri(providers.gradleProperty('mavenCentralMirrorUrl').get())
-        }
-        mavenCentral()
-    }
-}
