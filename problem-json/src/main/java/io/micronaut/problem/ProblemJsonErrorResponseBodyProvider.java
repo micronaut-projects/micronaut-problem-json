@@ -178,12 +178,13 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
     static final class ThrowableProblemWithoutStacktrace implements Problem {
         /**
          * Suppressed exceptions that runtimes attach to record where an exception travelled, rather than errors of
-         * the application: Reactor's traceback in operator debug mode, and the guest language stack trace of Truffle
-         * languages such as GraalPy.
+         * the application: Reactor's traceback in operator debug mode, the guest language stack trace of Truffle
+         * languages such as GraalPy, and the Python call site that Micronaut records since Core 5.3.2.
          */
         private static final Set<String> RUNTIME_TRACEBACKS = Set.of(
             "reactor.core.publisher.FluxOnAssembly$OnAssemblyException",
-            "com.oracle.truffle.api.TruffleStackTrace$LazyStackTrace");
+            "com.oracle.truffle.api.TruffleStackTrace$LazyStackTrace",
+            "io.micronaut.context.python.GraalPyExceptionHandler$PythonCallSite");
 
         final ThrowableProblem problem;
 
