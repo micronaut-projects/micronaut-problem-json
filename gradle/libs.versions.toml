@@ -4,6 +4,9 @@ micronaut = "5.3.1"
 micronaut-serde = "3.2.6"
 micronaut-validation = "5.2.1"
 micronaut-logging = "2.1.0"
+micronaut-scala = "1.0.0-M3"
+# The compiler plugin of Micronaut Scala is published once per Scala version, so this must be a version it supports
+scala = "3.9.0"
 
 [libraries]
 # micronaut boms
@@ -11,6 +14,8 @@ micronaut-logging = { module = "io.micronaut.logging:micronaut-logging-bom", ver
 micronaut-core = { module = 'io.micronaut:micronaut-core-bom', version.ref = 'micronaut' }
 micronaut-serde = { module = "io.micronaut.serde:micronaut-serde-bom", version.ref = "micronaut-serde" }
 micronaut-validation = { module = "io.micronaut.validation:micronaut-validation-bom", version.ref = "micronaut-validation" }
+micronaut-runtime-scala = { module = "io.micronaut.scala:micronaut-runtime-scala", version.ref = "micronaut-scala" }
+scala3-library = { module = "org.scala-lang:scala3-library_3", version.ref = "scala" }
 managed-zalando-problem = { module = "org.zalando:problem", version.ref = "managed-zalando-problem" }
 
 #PLUGINS
