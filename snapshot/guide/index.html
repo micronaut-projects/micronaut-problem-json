@@ -365,7 +365,8 @@ class ProductController:
 </td>
 <td class="content">
 A Java <code>Problem</code> that Python builds and raises reaches the server carrying Truffle&#8217;s <code>LazyStackTrace</code> among its
-suppressed exceptions. With <code>problem.stack-trace</code> disabled, the default, the response leaves it out. With
+suppressed exceptions. If Java code that Python calls throws it, Micronaut Core 5.3.2 and later also adds a <code>PythonCallSite</code>,
+which names the Python file and line. With <code>problem.stack-trace</code> disabled, the default, the response leaves out both. With
 <code>problem.stack-trace</code> enabled the problem is rendered as it is, the problem+json body cannot serialize the
 <code>LazyStackTrace</code>, and the client receives a 500 instead of the problem response
 (<a href="https://github.com/micronaut-projects/micronaut-core/issues/13583">micronaut-core#13583</a>). To include stack traces, declare
