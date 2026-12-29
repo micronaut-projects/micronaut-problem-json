@@ -1,4 +1,8 @@
+[.lang-java.lang-kotlin.lang-groovy.lang-python]
 You can create a custom problem by extending `AbstractThrowableProblem`
+
+[.lang-typescript]
+A TypeScript class cannot extend a Java exception such as `AbstractThrowableProblem`. Write a function that builds the custom problem instead:
 
 snippet::io.micronaut.problem.docs.TaskNotFoundProblem[]
 

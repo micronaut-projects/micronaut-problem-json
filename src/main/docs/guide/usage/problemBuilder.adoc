@@ -1,6 +1,6 @@
 You can use Problem builder to create problem:
 
-snippet::io.micronaut.problem.docs.ProductController[languages="java,kotlin,groovy,python"]
+snippet::io.micronaut.problem.docs.ProductController[languages="java,kotlin,groovy,python,typescript"]
 
 [.lang-python]
 NOTE: A Java `Problem` that Python builds and raises reaches the server carrying Truffle's `LazyStackTrace` among its
