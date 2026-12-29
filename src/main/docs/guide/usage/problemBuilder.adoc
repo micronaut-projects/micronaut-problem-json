@@ -4,7 +4,8 @@ snippet::io.micronaut.problem.docs.ProductController[languages="java,kotlin,groo
 
 [.lang-python]
 NOTE: A Java `Problem` that Python builds and raises reaches the server carrying Truffle's `LazyStackTrace` among its
-suppressed exceptions. With `problem.stack-trace` disabled, the default, the response leaves it out. With
+suppressed exceptions. If Java code that Python calls throws it, Micronaut Core 5.3.2 and later also adds a `PythonCallSite`,
+which names the Python file and line. With `problem.stack-trace` disabled, the default, the response leaves out both. With
 `problem.stack-trace` enabled the problem is rendered as it is, the problem+json body cannot serialize the
 `LazyStackTrace`, and the client receives a 500 instead of the problem response
 (https://github.com/micronaut-projects/micronaut-core/issues/13583[micronaut-core#13583]). To include stack traces, declare
