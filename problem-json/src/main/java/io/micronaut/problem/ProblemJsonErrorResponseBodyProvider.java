@@ -193,6 +193,8 @@ public class ProblemJsonErrorResponseBodyProvider implements JsonErrorResponseBo
         }
 
         @JsonUnwrapped
+        // leaves the names below out whatever the property naming strategy turns them into
+        @Serdeable.Serializable(using = ProblemExtensionsSerializer.class)
         @JsonIgnoreProperties(value = {"stackTrace", "localizedMessage", "message", "type", "title", "status", "detail", "instance", "parameters", "suppressed"})
         public ThrowableProblem getProblem() {
             return problem;
